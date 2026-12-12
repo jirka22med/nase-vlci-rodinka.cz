@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Milá vlčí rodinko | Vzpomínky od Jiříka</title>
+  <style>
+    :root {
+      --bg: #0b1118;
+      --panel: rgba(22, 33, 44, .88);
+      --panel-2: #1b2936;
+      --text: #edf3f7;
+      --muted: #aebdca;
+      --gold: #e8c98c;
+      --line: rgba(232, 201, 140, .22);
+      --shadow: 0 24px 70px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.75;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(80,115,137,.23), transparent 38rem),
+        radial-gradient(ellipse at 90% 30%, rgba(171,133,78,.12), transparent 32rem),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 72px 0 38px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; gap: 9px; align-items: center; color: var(--gold);
+      text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 700;
+    }
+    h1 {
+      margin: 16px 0 10px; font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.08; font-weight: 500;
+      letter-spacing: -.035em;
+    }
+    .subtitle { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 1.05rem; }
+    .ornament { color: var(--gold); margin: 24px auto 0; letter-spacing: .55em; }
+    main { padding: 18px 0 76px; }
+    .intro, .letter, .gallery-section {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 24px;
+      box-shadow: var(--shadow); backdrop-filter: blur(12px);
+    }
+    .intro { padding: 22px 26px; margin-bottom: 22px; color: var(--muted); }
+    .intro strong { color: var(--gold); }
+    .letter { padding: clamp(24px, 5vw, 58px); }
+    .letter h2, .gallery-section h2 {
+      font-family: Georgia, "Times New Roman", serif; font-weight: 500;
+      color: var(--gold); font-size: clamp(1.55rem, 4vw, 2.2rem); line-height: 1.2;
+      margin: 0 0 22px;
+    }
+    .letter h3 {
+      color: #f0d9ae; font-size: 1.12rem; margin: 38px 0 12px;
+      letter-spacing: .02em;
+    }
+    .letter p { margin: 0 0 19px; }
+    .letter p:last-child { margin-bottom: 0; }
+    .signature { color: var(--gold); font-family: Georgia, serif; font-size: 1.3rem; }
+    .gallery-section { padding: clamp(22px, 4vw, 36px); margin-top: 24px; }
+    .gallery-note { color: var(--muted); margin: -8px 0 22px; font-size: .94rem; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .photo {
+      position: relative; display: block; overflow: hidden; padding: 0;
+      border: 1px solid rgba(255,255,255,.13); border-radius: 17px;
+      background: linear-gradient(145deg, #253746, #111b24); cursor: zoom-in;
+      aspect-ratio: 4 / 3; color: var(--muted); text-align: center;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+    .photo:hover img { transform: scale(1.045); }
+    .photo .placeholder {
+      position: absolute; inset: 0; display: grid; place-content: center; gap: 8px;
+      padding: 16px; font-size: .9rem;
+    }
+    .photo .placeholder b { color: var(--gold); font-size: 1rem; }
+    footer { padding: 0 0 42px; text-align: center; color: var(--muted); font-size: .88rem; }
+    footer span { color: var(--gold); }
+    .modal {
+      position: fixed; inset: 0; z-index: 20; display: none; place-items: center;
+      padding: 22px; background: rgba(2,6,10,.94); touch-action: pan-y;
+    }
+    .modal.open { display: grid; }
+    .modal-inner { position: relative; width: min(1100px, 100%); max-height: 100%; display: grid; place-items: center; }
+    .modal img { display: block; max-width: 100%; max-height: 84vh; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 70px #000; }
+    .modal-caption { color: #d7e0e7; text-align: center; margin-top: 12px; font-size: .9rem; }
+    .modal button {
+      position: absolute; border: 1px solid rgba(255,255,255,.2); color: white;
+      background: rgba(20,30,40,.8); width: 44px; height: 44px; border-radius: 50%;
+      cursor: pointer; font-size: 1.35rem; display: grid; place-items: center;
+    }
+    .close { top: -8px; right: 0; transform: translateY(-100%); }
+    .prev { left: 10px; top: 50%; transform: translateY(-50%); }
+    .next { right: 10px; top: 50%; transform: translateY(-50%); }
+    .modal button:focus-visible, .photo:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 720px) {
+      header { padding-top: 54px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .letter { border-radius: 19px; }
+      .prev { left: 2px; } .next { right: 2px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 22px, 1050px); }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .photo { aspect-ratio: 1 / 1; }
+      .modal { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">✦ Vzpomínky, které zůstávají ✦</div>
+    <h1>Milá vlčí rodinko</h1>
+    <p class="subtitle">Brácho a ségra — pár řádků o společných chvílích, cestách, které jsme našli, a lidech, kteří pro mě znamenají rodinu.</p>
+    <div class="ornament" aria-hidden="true">✧ ❖ ✧</div>
+  </header>
+
+  <main class="wrap">
+    <aside class="intro">
+      <strong>Malá vzpomínková stránka</strong><br>
+      Text jsem jazykově upravil, aby se lépe četl, ale snažil jsem se zachovat tvoje myšlenky, osobní tón i způsob, jakým o bráchovi a ségře píšeš.
+    </aside>
+
+    <article class="letter">
+      <h2>Milá vlčí rodinko, brácho a ségra,</h2>
+
+      <p>Byly dny, které pro nás tři nebyly jednoduché. Někdy jsme se pohádali, jindy jsme byli v pohodě. A někdy přišly chvíle, kdy jsme všichni tři byli v totálním házlu. Právě tehdy jsme si začali navzájem pomáhat.</p>
+
+      <p>Zároveň jsme si mohli všichni tři vyzkoušet, jaké to je být v partnerském trojúhelníku. Sice jsem v něm udělal několik chyb — několikrát jsem z něj odešel, protože to pro mě bylo úplně nové. Potom jsem se kvůli tomu jen hádal a několikrát jsem také zablokoval bráchu Jardu. On mi opakovaně říkal, že pokud se od trojúhelníku odpojím, odpojí se i ode mě. A právě odcházení z něj byla chyba.</p>
+
+      <p>Ségra se v něm cítila spíš jako někdo, kdo všechno jen pozoruje, a přála si, abych s bráchou ve vztahu pokračoval. Popravdě jsem v něm chtěl pokračovat také. Dnes už je ale tento vztah jen vzpomínkou — a jsem rád, že jsem ho mohl prožít.</p>
+
+      <p>Mohl jsem si vyzkoušet, jaké to je chodit s klukem, do kterého jsem se zamiloval celkem třikrát. A tím klukem byl můj nejlepší brácha, který je pro mě doslova vlastním bráchou. Díky němu jsem poznal, jaké to je mít bráchu, který mě chápe a ví, jak na tom někdy jsem.</p>
+
+      <p>Když jsem byl v házlu já, brácha tu byl pro mě. A když byl v házlu brácha, rád jsem mu pomáhal. Budu mu pomáhat i nadále, protože je to opravdu brácha, kterého jsem hledal dlouhou dobu.</p>
+
+      <p>Popravdě jsem si dřív myslel, že Ondra je pro mě brácha. Díky bráchovi Jardovi jsem si ale uvědomil, že Ondra pro mě nikdy nebyl bezpečným člověkem ani skutečným bráchou. A ano, mám sice příbuzné — v táboře tetu Ladislavu, strejdu Martina a kamarády Honzíka, Tomáše, Zdendu a Renču — ale vím, že už je možná nikdy nemusím vidět. Přátelství s Ondrou jsem ukončil, protože jsem k němu už nenašel cestu a asi ji ani nenajdu. Mé city k němu také úplně vyhasly.</p>
+
+      <p class="signature">A můj bráško, děkuji ti za krásné tři roky našeho přátelství a bratrství. Mám tě rád. Miluji tě, brácho.</p>
+
+      <h3>Jak jsme se my dva poznali</h3>
+      <p>Poznali jsme se na oboru truhlář. Postupem času jsme si k sobě našli cestu a chodili jsme spolu skoro každý večer ven. Potom jsme společně absolvovali kurz Duše v bezpečí v Recovery Clubu v Pelhřimově. Tam jsme se poznali ještě o něco víc a mohli jsme si vyzkoušet, jak dokážeme spolupracovat.</p>
+
+      <p>Měli jsme za úkol držet obyčejnou tužku pouze ukazováčky. Tužka nám spadla asi čtyřikrát, ale potom jsme se sehráli a už nám prakticky nespadla. Ostatním na zem spadla ještě mnohokrát.</p>
+
+      <p>Mezi nejlepší chvíle, které jsem s bráchou zažil, patří ty, kdy hrál na elektrickou kytaru. Opravdu mu to šlo. Na hudební nástroje umí hrát nádherně, protože je šikovný, nadaný a výjimečný kluk, kterého baví všechno zkoušet a zároveň se ve všem zlepšovat.</p>
+
+      <h3>A teď ségra Klárka</h3>
+      <p>Byly dny, kdy jsme si začali postupně psát a já ti začal pomáhat. Potom jsme si začali také volat a jednou jsi mi nabídla i společnou cestu autem jednou za čtrnáct dní.</p>
+
+      <p>Popravdě nevím, co dalšího napsat. Ségra, znám tě sice skoro pět měsíců, ale zatím nevím, jak to všechno správně vyjádřit slovy.</p>
+
+      <h3>Děkuji vám oběma</h3>
+      <p>Jsem rád, že vás oba mám. Jste pro mě rodinou a za to vám velmi děkuji, protože takovou rodinu, jako jste vy dva, jsem snad nikdy neměl.</p>
+
+      <p>Děkuji vám za všechny společné chvíle a společný čas, který jsme prožili všichni tři. I v těch nejtěžších chvílích jsme se pokoušeli znovu najít cestu jeden k druhému. Nakonec se nám to povedlo. I já s bráchou jsme si k sobě znovu našli cestu a už několik dní se mezi námi neobjevily žádné hádky. A za to jsem rád.</p>
+
+      <p>Brácho, vím, že za pár měsíců pro tebe možná přestanu existovat v každodenním životě, až odejdu ze školy. Chci ti říct, že se asi znovu psychicky složím, až se bude blížit konec mých studijních dní. Nevím, jak to bez tebe budu dál zvládat, když už se nebudeme muset vídat. Nevím, jak to bude s dalšími víkendy ani jestli se budeme v budoucnu dál vídat.</p>
+
+      <p>Takové přátelství a takového bráchu už v životě možná nenajdu. Brácha mi ukázal cestu, na které se můžu cítit sám sebou.</p>
+
+      <p class="signature">Děkuji ti, bráško, a děkuji i tobě, ségra, za všechno.</p>
+      <p>A promiňte za slohovku. ❤️</p>
+      <p class="signature">Jiřík</p>
+    </article>
+
+    <section class="gallery-section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Naše společné vzpomínky</h2>
+      <p class="gallery-note">Kliknutím na fotografii ji otevřeš ve větším zobrazení. Na telefonu nebo tabletu můžeš mezi fotkami přejíždět prstem.</p>
+      <div class="gallery" id="gallery">
+        <!-- FOTOGRAFIE 1: Nahraď URL adresou obrázku z vlastního cloudu (https://...). -->
+        <button class="photo" type="button" data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/935026573_17991052623088615_790536336722144074_n.jpg?ver=0" data-alt="Společná vzpomínka 1">
+          <span class="placeholder"><b>＋ Fotografie 1</b><span>Vlož sem HTTPS odkaz na obrázek</span></span>
+        </button>
+       
+          <!-- FOTOGRAFIE 2 -->
+        <button class="photo" type="button" data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/945778003_2297081107521652_5548139008821033066_n.jpg?ver=0" data-alt="Společná vzpomínka 2">
+          <span class="placeholder"><b>＋ Fotografie 2</b><span>Vlož sem HTTPS odkaz na obrázek</span></span>
+          </button>
+       
+          <!-- FOTOGRAFIE 3 -->
+        <button class="photo" type="button" data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/946848106_2643400592808342_1177535926919015513_n.jpg?ver=0" data-alt="Společná vzpomínka 3">
+          <span class="placeholder"><b>＋ Fotografie 3</b><span>Vlož sem HTTPS odkaz na obrázek</span></span>
+        </button>
+          
+          
+          <!-- FOTOGRAFIE 4 -->
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/file_000000008d74821098702e2d69ce36b3.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <!-- FOTOGRAFIE 5 -->
+         <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/IMG_20261016_135350.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+         
+          <!-- FOTOGRAFIE 6 -->
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/WhatsAppImage2026-12-10at18.16.22.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+         <!-- FOTOGRAFIE 7 -->
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/1.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+       
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/5.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/6.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/7.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+           
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/1_2.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/2_2.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/3_2.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/4_2.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/6_2.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+         
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/7_2.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/8.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/10.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/844393691_2319165258906919_323688001341515607_n.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/856799103_1112857311500212_6642386514793595595_n.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/file_0000000056d881f6bc636b6020ea9c6f.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/IMG-20261017-WA0004.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+          <button class="photo" type="button"
+  data-src="https://img47.rajce.idnes.cz/d4702/20/20204/20204158_869bf856dab4f430e844fcac69702bab/images/IMG-20261017-WA0010.jpg?ver=0"
+  data-alt="Popis fotografie">
+  <span class="placeholder">
+    <b>＋ Nová fotografie</b>
+    <span>Vlož sem HTTPS odkaz na obrázek</span>
+  </span>
+</button>
+          
+           
+      </div>
+    </section>
+
+    <section class="intro" style="margin-top:22px">
+      <strong>Jak přidat další fotografii</strong>
+      <p style="margin:8px 0 0">Zkopíruj celý blok níže a vlož ho dovnitř prvku <code>&lt;div class="gallery" id="gallery"&gt;</code>. Změň odkaz v <code>data-src</code> na přímou HTTPS adresu svého obrázku a uprav popisek v <code>data-alt</code>. Skript se o otevření i ovládání nové fotky postará automaticky.</p>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#0b141d;padding:15px;border-radius:12px;color:#dce7ee;border:1px solid var(--line)"><code>&lt;button class="photo" type="button"
+  data-src="https://tvuj-cloud.cz/fotka.jpg"
+  data-alt="Popis fotografie"&gt;
+  &lt;span class="placeholder"&gt;
+    &lt;b&gt;＋ Nová fotografie&lt;/b&gt;
+    &lt;span&gt;Vlož sem HTTPS odkaz na obrázek&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+      <p style="margin:10px 0 0">Použij přímý odkaz na soubor obrázku, který je veřejně dostupný. Pokud cloud vyžaduje přihlášení nebo odkaz vede na stránku náhledu místo samotného obrázku, nemusí se fotografie zobrazit.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">S láskou a vděčností <span>✦</span> vytvořeno pro vlčí rodinku · Jiřík</footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie">
+    <div class="modal-inner">
+      <button class="close" id="close" type="button" aria-label="Zavřít">×</button>
+      <button class="prev" id="prev" type="button" aria-label="Předchozí fotografie">‹</button>
+      <img id="modal-image" alt="">
+      <button class="next" id="next" type="button" aria-label="Další fotografie">›</button>
+      <div class="modal-caption" id="caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const gallery = document.getElementById('gallery');
+      const modal = document.getElementById('modal');
+      const modalImage = document.getElementById('modal-image');
+      const caption = document.getElementById('caption');
+      const closeButton = document.getElementById('close');
+      const prevButton = document.getElementById('prev');
+      const nextButton = document.getElementById('next');
+      let photos = [];
+      let current = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      function refreshPhotos() {
+        photos = [...gallery.querySelectorAll('.photo')];
+        photos.forEach(button => {
+          if (button.dataset.src && !button.dataset.ready) {
+            const url = button.dataset.src.trim();
+            if (/^https:\/\/.+/i.test(url) && !url.includes('example.com/vloz-obrazek')) {
+              const img = document.createElement('img');
+              img.src = url;
+              img.alt = button.dataset.alt || 'Fotografie';
+              img.loading = 'lazy';
+              img.onerror = () => {
+                img.remove();
+                button.querySelector('.placeholder')?.classList.remove('hidden');
+              };
+              button.replaceChildren(img);
+              button.dataset.ready = 'true';
+            }
+          }
+        });
+      }
+      function show(index) {
+        refreshPhotos();
+        if (!photos.length) return;
+        current = (index + photos.length) % photos.length;
+        const button = photos[current];
+        const src = button.dataset.src;
+        if (!src || !/^https:\/\/.+/i.test(src)) return;
+        modalImage.src = src;
+        modalImage.alt = button.dataset.alt || 'Fotografie';
+        caption.textContent = `${current + 1} / ${photos.length} · ${modalImage.alt}`;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      }
+      function close() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        modalImage.removeAttribute('src');
+      }
+      gallery.addEventListener('click', event => {
+        const button = event.target.closest('.photo');
+        if (button) show(photos.indexOf(button));
+      });
+      closeButton.addEventListener('click', close);
+      prevButton.addEventListener('click', () => show(current - 1));
+      nextButton.addEventListener('click', () => show(current + 1));
+      modal.addEventListener('click', event => { if (event.target === modal) close(); });
+      document.addEventListener('keydown', event => {
+        if (!modal.classList.contains('open')) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+      modal.addEventListener('touchstart', event => {
+        touchStartX = event.changedTouches[0].screenX;
+        touchStartY = event.changedTouches[0].screenY;
+      }, { passive: true });
+      modal.addEventListener('touchend', event => {
+        const dx = event.changedTouches[0].screenX - touchStartX;
+        const dy = event.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          show(current + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+      refreshPhotos();
+    })();
+  </script>
+</body>
+</html>
